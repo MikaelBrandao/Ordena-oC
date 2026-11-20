@@ -1,10 +1,6 @@
 #include<stdio.h>
 
-int main(){
-
-    
-
-    int menuMetodoOrdenacao(){
+int menuMetodoOrdenacao(){
         printf("Escolha uma opcao de vetor:\n1-Bubble Sort\n2-Insertion Sort\n3-Selection Sort\nEscolha: ");
         int opcao = 0;
         scanf("%d",&opcao);
@@ -82,6 +78,10 @@ int main(){
             printf("Escolheu nenhuma das opcões");
         }  
     }
+
+
+int main(){
+    
 
     int teste = menuMetodoOrdenacao();
     
