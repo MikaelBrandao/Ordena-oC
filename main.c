@@ -1,4 +1,6 @@
 #include <stdio.h>
+//Biblioteca para usar o Malloc
+#include <stdlib.h>
 
     int menuTamanhoVetor(){
         printf("\nEscolha o tamanho do vetor:\n1- 100 \n2- 1000 \n3- 10000\n4- 100000 \n5- 1000000\nEscolha: ");
@@ -59,8 +61,7 @@
 
 
 int main(){
-int teste2, teste;
-
+int teste2, teste, tamanhoVetor, i;
 do
 { 
     teste2 = menuTamanhoVetor();
@@ -74,5 +75,32 @@ do
 printf("Escolha do tamanho do vetor: %d",teste2);
 printf("\nEscolha da ordem de ordenação: %d",teste);
 
+//Pego o valor dos return dos menus que a variavel teste2 recebeu e serve como condição pra saber o tamanho do vetor que o usuário quer
+if
+(teste2 == 1){
+    tamanhoVetor = 100;
+}
+else if(teste2 == 2){
+    tamanhoVetor = 1000;
+}
+else if(teste2 == 3){
+    tamanhoVetor = 10000;
+}
+else if(teste2 == 4){
+    tamanhoVetor = 100000;
+}
+else if(teste2 == 5){
+    tamanhoVetor = 1000000;
+}
+printf("\n\nTamanho do vetor escolhido: %d\n",tamanhoVetor);
+//Ele reserva um espeço na memório do tamanho da variavel que eu coloquei aqui(tamanhoVetor) e o ponteiro "tamanhoVetorPonteiro" recebe esse valor
+int *tamanhoVetorPonteiro = malloc(tamanhoVetor * sizeof(int));
 
+for(i=0; i<tamanhoVetor; i++){
+    tamanhoVetorPonteiro[i] = i;
+}
+
+for(i=0; i<tamanhoVetor; i++){
+    printf("%d ", tamanhoVetorPonteiro[i] );
+}
 }
