@@ -61,7 +61,9 @@
 
 
 int main(){
+
 int teste2, teste, tamanhoVetor, i;
+
 do
 { 
     teste2 = menuTamanhoVetor();
@@ -96,8 +98,35 @@ printf("\n\nTamanho do vetor escolhido: %d\n",tamanhoVetor);
 //Ele reserva um espeço na memório do tamanho da variavel que eu coloquei aqui(tamanhoVetor) e o ponteiro "tamanhoVetorPonteiro" recebe esse valor
 int *tamanhoVetorPonteiro = malloc(tamanhoVetor * sizeof(int));
 
-for(i=0; i<tamanhoVetor; i++){
-    tamanhoVetorPonteiro[i] = i;
+srand(time(NULL)); /*Essa função determina a semente da função rand() então vai pegar o horario atual como base, sem ela ela
+a função rand() pode gerar sempre a mesma ordem aleatoria*/
+
+if (teste == 1) {
+    // Ordem crescente
+    for (i = 0; i < tamanhoVetor; i++) {
+        tamanhoVetorPonteiro[i] = i + 1;
+    }
+}
+else if (teste == 2) {
+    // Ordem decrescente
+    for (i = 0; i < tamanhoVetor; i++) {
+        tamanhoVetorPonteiro[i] = tamanhoVetor - i;
+    }
+}
+else if (teste == 3) {
+    // Ordem aleatória
+    for (i = 0; i < tamanhoVetor; i++) {
+        tamanhoVetorPonteiro[i] = i + 1;
+    }
+
+    // Embaralha o vetor
+    for (i = tamanhoVetor - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+
+        int temp = tamanhoVetorPonteiro[i];
+        tamanhoVetorPonteiro[i] = tamanhoVetorPonteiro[j];
+        tamanhoVetorPonteiro[j] = temp;
+    }
 }
 
 for(i=0; i<tamanhoVetor; i++){
