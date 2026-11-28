@@ -73,7 +73,7 @@
 
 int main(){
 
-int teste2, teste, tamanhoVetor, i;
+int teste2, teste, tamanhoVetor, i, j, menor,aux;
 
 do
 { 
@@ -108,6 +108,7 @@ else if(teste2 == 5){
 printf("\n\nTamanho do vetor escolhido: %d\n",tamanhoVetor);
 //Ele reserva um espeço na memório do tamanho da variavel que eu coloquei aqui(tamanhoVetor) e o ponteiro "tamanhoVetorPonteiro" recebe esse valor
 int *tamanhoVetorPonteiro = malloc(tamanhoVetor * sizeof(int));
+int *backupVetor = malloc(tamanhoVetor * sizeof(int));
 
 srand(time(NULL)); /*Essa função determina a semente da função rand() então vai pegar o horario atual como base, sem ela ela
 a função rand() pode gerar sempre a mesma ordem aleatoria*/
@@ -116,12 +117,14 @@ if (teste == 1) {
     // Ordem crescente
     for (i = 0; i < tamanhoVetor; i++) {
         tamanhoVetorPonteiro[i] = i + 1;
+        backupVetor[i] = tamanhoVetorPonteiro[i];
     }
 }
 else if (teste == 2) {
     // Ordem decrescente
     for (i = 0; i < tamanhoVetor; i++) {
         tamanhoVetorPonteiro[i] = tamanhoVetor - i;
+        backupVetor[i] = tamanhoVetorPonteiro[i];
     }
 }
 else if (teste == 3) {
@@ -138,9 +141,60 @@ else if (teste == 3) {
         tamanhoVetorPonteiro[i] = tamanhoVetorPonteiro[j];
         tamanhoVetorPonteiro[j] = temp;
     }
+
+    for (i = 0; i < tamanhoVetor; i++) {
+    backupVetor[i] = tamanhoVetorPonteiro[i];
+    }
 }
 
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
 }
+
+//Selection Sort
+
+for(i=0; i<tamanhoVetor; i ++){
+    menor = i;
+    for(j=i+1; j<tamanhoVetor; j++){
+        if(tamanhoVetorPonteiro[j] < tamanhoVetorPonteiro[menor]){
+            menor = j;
+        }
+    }
+    int temp = tamanhoVetorPonteiro[i];
+    tamanhoVetorPonteiro[i] = tamanhoVetorPonteiro[menor];
+    tamanhoVetorPonteiro[menor] = temp;
+}
+
+printf("\nSegue o vetor ordenado pelo SelectionSort:\n");
+
+
+for(i=0; i<tamanhoVetor; i++){
+    printf("%d ", tamanhoVetorPonteiro[i] );
+}
+
+//Restauranto bakcup o vetor criado para rodar o BubbleSort
+for(i = 0; i < tamanhoVetor; i++){
+    tamanhoVetorPonteiro[i] = backupVetor[i];
+}
+
+
+    for (i = 0; i < tamanhoVetor - 1; i++) {
+        for (j = 0; j < tamanhoVetor - 1 - i; j++) {
+
+            if (tamanhoVetorPonteiro[j] > tamanhoVetorPonteiro[j + 1]) {
+                aux = tamanhoVetorPonteiro[j];
+                tamanhoVetorPonteiro[j] = tamanhoVetorPonteiro[j + 1];
+                tamanhoVetorPonteiro[j + 1] = aux;
+            }
+        }
+    }
+
+
+printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
+
+
+for(i=0; i<tamanhoVetor; i++){
+    printf("%d ", tamanhoVetorPonteiro[i] );
+}
+
 }
