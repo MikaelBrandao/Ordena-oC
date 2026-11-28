@@ -1,6 +1,7 @@
 #include <stdio.h>
 //Biblioteca para usar o Malloc
 #include <stdlib.h>
+#include <time.h>
 
     int menuTamanhoVetor(){
         printf("\nEscolha o tamanho do vetor:\n1- 100 \n2- 1000 \n3- 10000\n4- 100000 \n5- 1000000\nEscolha: ");
@@ -58,6 +59,16 @@
             return 4;
         }  
     }
+
+//Para cronometrar a execução
+    clock_t iniciarTimer(){
+        return clock();
+    }
+
+    double finalizarTimer(clock_t inicio){
+        clock_t fim = clock();
+        return (double)(fim - inicio) / CLOCKS_PER_SEC;
+    } 
 
 
 int main(){
