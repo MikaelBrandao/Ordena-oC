@@ -73,7 +73,7 @@
 
 int main(){
 
-int teste2, teste, tamanhoVetor, i, j, menor,aux;
+int teste2, teste, tamanhoVetor, i, j, menor,aux, xau;
 
 do
 { 
@@ -147,10 +147,11 @@ else if (teste == 3) {
     }
 }
 
+printf("\nSegue o vetor criado:\n");
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
 }
-
+system("pause");
 //Selection Sort
 
 for(i=0; i<tamanhoVetor; i ++){
@@ -189,12 +190,33 @@ for(i = 0; i < tamanhoVetor; i++){
         }
     }
 
-
-printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
+system("pause");
+/*printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
 
 
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
+}*/
+
+printf("\nSegue o vetor ordenado pelo InsertionSort:\n");
+//Bacuk do vetor criado para rodar o InsertionSort
+for(i = 0; i < tamanhoVetor; i++){
+    tamanhoVetorPonteiro[i] = backupVetor[i];
+}
+//Insertion Sort
+for(i=1; i < tamanhoVetor; i++)
+{
+    xau = tamanhoVetorPonteiro[i];
+    j = i - 1;
+    while(j>=0 && tamanhoVetorPonteiro[j] > xau)
+    {
+        tamanhoVetorPonteiro[j+1] = tamanhoVetorPonteiro[j];
+        j--;
+    }
+    tamanhoVetorPonteiro[j+1] = xau;
+}
+for(i=0; i<tamanhoVetor; i++){
+    printf("%d ", tamanhoVetorPonteiro[i]);
 }
 
 }
