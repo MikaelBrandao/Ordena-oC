@@ -66,9 +66,9 @@
     }
 
     double finalizarTimer(clock_t inicio){
-        clock_t fim = clock();
-        return (double)(fim - inicio) / CLOCKS_PER_SEC;
-    } 
+    clock_t fim = clock();
+    return ((double)(fim - inicio) / CLOCKS_PER_SEC) * 1000;
+}
 
 
 int main(){
@@ -169,7 +169,7 @@ for(i=0; i<tamanhoVetor; i ++){
 double tempoSelection = finalizarTimer(inicioSelection);
 
 printf("\nSegue o vetor ordenado pelo SelectionSort:\n");
-printf("\nTempo do Selection Sort: %.4f segundos\n", tempoSelection);
+printf("\nTempo do Selection Sort: %.4f milissegundos\n", tempoSelection);
 
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
@@ -193,7 +193,7 @@ clock_t inicioBubble = iniciarTimer();
     }
 double tempoBubble = finalizarTimer(inicioBubble);
 
-printf("\nTempo do Bubble Sort: %.4f segundos\n", tempoBubble);
+printf("\nTempo do Bubble Sort: %.4f milissegundos\n", tempoBubble);
 system("pause");
 /*printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
 
@@ -221,12 +221,13 @@ for(i=1; i < tamanhoVetor; i++)
     }
     tamanhoVetorPonteiro[j+1] = xau;
 }
+double tempoInsertion = finalizarTimer(inicioInsertion);
+
+printf("\nTempo do Insertion Sort: %.4f milissegundos\n", tempoInsertion);
+
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i]);
 }
-double tempoInsertion = finalizarTimer(inicioInsertion);
-printf("\nTempo do Insertion Sort: %.4f segundos\n", tempoInsertion);
-
 
 
 }
