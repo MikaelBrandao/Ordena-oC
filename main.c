@@ -153,7 +153,7 @@ for(i=0; i<tamanhoVetor; i++){
 }
 system("pause");
 //Selection Sort
-
+clock_t inicioSelection = iniciarTimer();
 for(i=0; i<tamanhoVetor; i ++){
     menor = i;
     for(j=i+1; j<tamanhoVetor; j++){
@@ -167,13 +167,16 @@ for(i=0; i<tamanhoVetor; i ++){
 }
 
 printf("\nSegue o vetor ordenado pelo SelectionSort:\n");
+double tempoSelection = finalizarTimer(inicioSelection);
 
+printf("\nTempo do Selection Sort: %.4f segundos\n", tempoSelection);
 
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
 }
 
 //Restauranto bakcup o vetor criado para rodar o BubbleSort
+clock_t inicioBubble = iniciarTimer();
 for(i = 0; i < tamanhoVetor; i++){
     tamanhoVetorPonteiro[i] = backupVetor[i];
 }
@@ -189,7 +192,9 @@ for(i = 0; i < tamanhoVetor; i++){
             }
         }
     }
+double tempoBubble = finalizarTimer(inicioBubble);
 
+printf("\nTempo do Bubble Sort: %.4f segundos\n", tempoBubble);
 system("pause");
 /*printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
 
