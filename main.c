@@ -147,10 +147,10 @@ else if (teste == 3) {
     }
 }
 
-printf("\nSegue o vetor criado:\n");
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
 }
+printf("\nSegue o vetor criado:\n");
 system("pause");
 //Selection Sort
 clock_t inicioSelection = iniciarTimer();
@@ -168,12 +168,11 @@ for(i=0; i<tamanhoVetor; i ++){
 
 double tempoSelection = finalizarTimer(inicioSelection);
 
-printf("\nSegue o vetor ordenado pelo SelectionSort:\n");
-printf("\nTempo do Selection Sort: %.4f milissegundos\n", tempoSelection);
-
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
 }
+printf("\nSegue o vetor ordenado pelo SelectionSort:\n");
+printf("\nTempo do Selection Sort: %.4f milissegundos\n", tempoSelection);
 system("pause");
 //Restauranto bakcup o vetor criado para rodar o BubbleSort
 for(i = 0; i < tamanhoVetor; i++){
@@ -193,15 +192,15 @@ clock_t inicioBubble = iniciarTimer();
     }
 double tempoBubble = finalizarTimer(inicioBubble);
 
-printf("\nTempo do Bubble Sort: %.4f milissegundos\n", tempoBubble);
-printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
-
-
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
 }
+
+printf("\nTempo do Bubble Sort: %.4f milissegundos\n", tempoBubble);
+printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
 system("pause");
-printf("\nSegue o vetor ordenado pelo InsertionSort:\n");
+
+
 //Bacuk do vetor criado para rodar o InsertionSort
 
 for(i = 0; i < tamanhoVetor; i++){
@@ -222,11 +221,10 @@ for(i=1; i < tamanhoVetor; i++)
 }
 double tempoInsertion = finalizarTimer(inicioInsertion);
 
-printf("\nTempo do Insertion Sort: %.4f milissegundos\n", tempoInsertion);
-
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i]);
 }
-
+printf("\nSegue o vetor ordenado pelo InsertionSort:\n");
+printf("\nTempo do Insertion Sort: %.4f milissegundos\n", tempoInsertion);
 
 }
