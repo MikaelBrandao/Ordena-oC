@@ -195,12 +195,12 @@ double tempoBubble = finalizarTimer(inicioBubble);
 
 printf("\nTempo do Bubble Sort: %.4f milissegundos\n", tempoBubble);
 system("pause");
-/*printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
+printf("\nSegue o vetor ordenado pelo BubbleSort:\n");
 
 
 for(i=0; i<tamanhoVetor; i++){
     printf("%d ", tamanhoVetorPonteiro[i] );
-}*/
+}
 
 printf("\nSegue o vetor ordenado pelo InsertionSort:\n");
 //Bacuk do vetor criado para rodar o InsertionSort
